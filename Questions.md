@@ -7,6 +7,16 @@ Interview problems
 	3. Go Memory leak.
 	4. Go worker pool implementation.
 
+func Backup(ctx context.Context, vms []VM) error {
+    for _, vm := range vms {
+        go func(v vm) {
+            snapshot, _ := v.CreateSnapshot(ctx)
+            defer snapshot.Delete()
+            uploadToS3(ctx, snapshot)
+        }(vm)
+    }
+    return nil
+}
 
 =======================================================================================
 NetApp
